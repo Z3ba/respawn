@@ -3,14 +3,16 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'core/theme.dart';
-import 'providers/catalog_provider.dart';
+import 'providers/shop_provider.dart';
 import 'providers/theme_provider.dart';
-import 'repositories/catalog_repository.dart';
+import 'repositories/demo_shop.dart';
+import 'repositories/shop_repositories.dart';
 import 'screens/root_screen.dart';
 
 class RespawnApp extends StatelessWidget {
-  const RespawnApp({super.key, required this.preferences});
+  const RespawnApp({super.key, required this.preferences, this.repositories});
   final SharedPreferences preferences;
+  final ShopRepositories? repositories;
 
   @override
   Widget build(BuildContext context) => MultiProvider(
@@ -18,7 +20,7 @@ class RespawnApp extends StatelessWidget {
       ChangeNotifierProvider(create: (_) => ThemeProvider(preferences)),
       ChangeNotifierProvider(
         create: (_) =>
-            CatalogProvider(const PendingCatalogRepository())..load(),
+            ShopProvider(repositories ?? DemoShop().repositories)..initialize(),
       ),
     ],
     child: Consumer<ThemeProvider>(
@@ -28,8 +30,13 @@ class RespawnApp extends StatelessWidget {
         theme: RespawnTheme.light,
         darkTheme: RespawnTheme.dark,
         themeMode: theme.mode,
-        locale: const Locale('sr'),
-        supportedLocales: const [Locale('sr'), Locale('en')],
+        locale: const Locale.fromSubtags(
+          languageCode: 'sr',
+          scriptCode: 'Latn',
+        ),
+        supportedLocales: const [
+          Locale.fromSubtags(languageCode: 'sr', scriptCode: 'Latn'),
+        ],
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
         home: const RootScreen(),
       ),

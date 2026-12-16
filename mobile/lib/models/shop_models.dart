@@ -38,6 +38,7 @@ class Product {
     required this.description,
     required this.priceMinor,
     required this.stock,
+    this.brand,
     this.imageUrl,
     this.attributes = const {},
   });
@@ -48,8 +49,21 @@ class Product {
   // Integer minor currency units. Formatting belongs in the presentation layer.
   final int priceMinor;
   final int stock;
+  final String? brand;
   final String? imageUrl;
   final Map<String, String> attributes;
+
+  Product withOffer({required int priceMinor, required int stock}) => Product(
+    id: id,
+    categoryId: categoryId,
+    name: name,
+    description: description,
+    priceMinor: priceMinor,
+    stock: stock,
+    brand: brand,
+    imageUrl: imageUrl,
+    attributes: attributes,
+  );
 }
 
 class CartItem {
@@ -69,6 +83,16 @@ class OrderItem {
   final String productName;
   final int quantity;
   final int unitPriceMinor;
+}
+
+class CartLine {
+  const CartLine(this.product, this.quantity);
+
+  final Product product;
+  final int quantity;
+
+  int get subtotalMinor => product.priceMinor * quantity;
+  bool get available => quantity <= product.stock;
 }
 
 class DeliveryAddress {
@@ -107,4 +131,16 @@ class ShopOrder {
   final PaymentMethod paymentMethod;
   final OrderStatus status;
   final DateTime createdAt;
+
+  ShopOrder withStatus(OrderStatus status) => ShopOrder(
+    id: id,
+    userId: userId,
+    items: items,
+    deliveryAddress: deliveryAddress,
+    totalMinor: totalMinor,
+    currency: currency,
+    paymentMethod: paymentMethod,
+    status: status,
+    createdAt: createdAt,
+  );
 }

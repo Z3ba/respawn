@@ -1,4 +1,5 @@
-param([Parameter(ValueFromRemainingArguments = $true)][string[]]$FlutterArguments)
+# Keep Flutter flags such as --debug out of PowerShell common parameter binding.
+$flutterArguments = $args
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $flutterExecutable = Join-Path $projectRoot '.tools\flutter\bin\flutter.bat'
@@ -16,5 +17,5 @@ try {
 }
 finally { Pop-Location }
 Push-Location (Join-Path $projectRoot 'mobile')
-try { & $flutterExecutable @FlutterArguments; exit $LASTEXITCODE }
+try { & $flutterExecutable @flutterArguments; exit $LASTEXITCODE }
 finally { Pop-Location }
