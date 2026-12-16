@@ -1,5 +1,5 @@
 param(
-    [string]$ToolRoot = 'D:\RespawnTools',
+    [string]$ToolRoot = (Join-Path (Split-Path -Parent $PSScriptRoot) '.tools\android'),
     [Parameter(Mandatory = $true)][string]$JavaHome,
     [switch]$AcceptSdkLicense,
     [switch]$IncludeEmulator,

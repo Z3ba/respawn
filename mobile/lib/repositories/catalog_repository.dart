@@ -1,13 +1,14 @@
 import '../models/shop_models.dart';
 
 abstract interface class CatalogRepository {
-  Future<List<Product>> fetchProducts();
+  Future<Catalog> fetchCatalog();
+  Future<Catalog> updateOffer(String productId, int priceMinor, int stock);
+  Future<Catalog> renameCategory(String categoryId, String name);
 }
 
-// KT1 boundary: no sample catalog is embedded in the application.
-// Replace this adapter with FirestoreCatalogRepository in the next phase.
-class PendingCatalogRepository implements CatalogRepository {
-  const PendingCatalogRepository();
-  @override
-  Future<List<Product>> fetchProducts() async => const [];
+class Catalog {
+  const Catalog({required this.categories, required this.products});
+
+  final List<Category> categories;
+  final List<Product> products;
 }
